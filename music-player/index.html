@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="player" id="player">
+  <section class="now">
+    <div class="disc" id="disc" aria-hidden="true"><div class="hole"></div></div>
+    <h1 id="title">Loading…</h1>
+    <p id="artist" class="artist"></p>
+
+    <div class="seek">
+      <span id="current">0:00</span>
+      <input id="progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+      <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button id="prev" aria-label="Previous song">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 5h2v14H6zM20 5v14L9.5 12z" fill="currentColor"/></svg>
+      </button>
+      <button id="play" class="main" aria-label="Play">
+        <svg id="icon-play" viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg id="icon-pause" viewBox="0 0 24 24" width="30" height="30" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+      </button>
+      <button id="next" aria-label="Next song">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <div class="extras">
+      <label class="vol">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 9v6h4l5 4V5L7 9zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="currentColor"/></svg>
+        <span class="sr">Volume</span>
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8">
+      </label>
+      <label class="auto"><input id="autoplay" type="checkbox" checked> Autoplay next</label>
+    </div>
+  </section>
+
+  <section class="queue">
+    <h2>Playlist</h2>
+    <ol id="playlist"></ol>
+  </section>
+</main>
+<audio id="audio" preload="metadata"></audio>
+<script src="script.js"></script>
+</body>
+</html>

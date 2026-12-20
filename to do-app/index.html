@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To-Do List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <h1>Today</h1>
+    <p id="summary" aria-live="polite"></p>
+  </header>
+
+  <form id="form">
+    <label class="sr" for="input">New task</label>
+    <input id="input" type="text" placeholder="What needs doing?" maxlength="120" autocomplete="off" required>
+    <button type="submit">Add task</button>
+  </form>
+
+  <div class="filters" role="group" aria-label="Filter tasks">
+    <button type="button" data-filter="all" class="on">All</button>
+    <button type="button" data-filter="active">To do</button>
+    <button type="button" data-filter="done">Done</button>
+  </div>
+
+  <ul id="list"></ul>
+  <p id="empty" hidden></p>
+
+  <footer>
+    <button id="clear" type="button">Clear completed</button>
+  </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
